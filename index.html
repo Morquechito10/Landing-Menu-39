@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonchería El 39 | Menú Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Yellowtail&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#D92525',
+                        'brand-yellow': '#F2C029',
+                        'brand-dark': '#1F1F1F',
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                        'script': ['Yellowtail', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-brand-dark font-sans">
+
+    <header class="bg-brand-red text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden border-2 border-brand-yellow">
+                    <img src="assets/img/logo.png" alt="Logo El 39" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl leading-none">Lonchería El 39</h1>
+                    <span class="text-xs text-brand-yellow font-script">¡Donde más!</span>
+                </div>
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none" title="boton_menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="hidden md:flex gap-6 font-semibold">
+                <a href="#inicio" class="hover:text-brand-yellow transition">Inicio</a>
+                <a href="#menu" class="hover:text-brand-yellow transition">Menú</a>
+                <a href="#especiales" class="hover:text-brand-yellow transition">Especiales</a>
+                <a href="#ubicacion" class="hover:text-brand-yellow transition">Ubicación</a>
+            </nav>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-red border-t border-red-700">
+            <a href="#inicio" class="block px-4 py-3 hover:bg-red-700">Inicio</a>
+            <a href="#menu" class="block px-4 py-3 hover:bg-red-700">Menú</a>
+            <a href="#especiales" class="block px-4 py-3 hover:bg-red-700">Especiales</a>
+            <a href="#ubicacion" class="block px-4 py-3 hover:bg-red-700">Ubicación</a>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative bg-brand-dark text-white py-20 text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+        <div class="relative z-10 container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-script text-brand-yellow mb-4 animate-fade-in">¡Donde más... en el 39!</h2>
+            <p class="text-xl md:text-2xl mb-8 font-light">El sabor tradicional de Zitácuaro.</p>
+            <a href="tel:+527152553904" class="inline-block bg-brand-red hover:bg-red-600 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 shadow-lg">
+                <i class="fas fa-phone-alt mr-2"></i> Pedir Ahora
+            </a>
+        </div>
+    </section>
+
+    <section id="menu" class="py-12 container mx-auto px-4">
+        <div class="text-center mb-10">
+            <h3 class="text-3xl font-bold text-brand-dark mb-2">Nuestro Menú</h3>
+            <div class="w-24 h-1 bg-brand-yellow mx-auto rounded"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-container">
+            <button class="filter-btn active" data-category="all">Todos</button>
+            <button class="filter-btn" data-category="hamburguesas">Hamburguesas</button>
+            <button class="filter-btn" data-category="tortas">Tortas</button>
+            <button class="filter-btn" data-category="snacks">Snacks & Alitas</button>
+            <button class="filter-btn" data-category="comidas">Comidas</button>
+            <button class="filter-btn" data-category="postres">Postres</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+            </div>
+    </section>
+
+    <section id="especiales" class="bg-yellow-50 py-12">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-8"><i class="fas fa-calendar-alt text-brand-red mr-2"></i> Especiales de la Semana</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-brand-red">
+                    <h4 class="text-xl font-bold text-brand-red mb-2">Lunes</h4>
+                    <p class="text-gray-600 font-bold">Pozole</p>
+                    <p class="text-sm text-gray-500">Blanco, Rojo o Verde</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-brand-yellow">
+                    <h4 class="text-xl font-bold text-brand-red mb-2">Miércoles</h4>
+                    <p class="text-gray-600 font-bold">Birria de Res & Carne en su Jugo</p>
+                    <p class="text-sm text-gray-500">Tacos, Mulas, Tortas...</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-brand-dark">
+                    <h4 class="text-xl font-bold text-brand-red mb-2">Viernes</h4>
+                    <p class="text-gray-600 font-bold">Pollo Broaster</p>
+                    <p class="text-sm text-gray-500">Estilo Frito Crujiente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="bg-white pt-12">
+        <div class="container mx-auto px-4 text-center mb-8">
+            <h3 class="text-3xl font-bold text-brand-dark mb-4">¡Encuéntranos!</h3>
+            <p class="text-gray-600 mb-6">Estamos en Av. Revolución Sur 208, Zitácuaro, Michoacán.</p>
+            
+            <div class="w-full h-80 md:h-96 rounded-xl overflow-hidden shadow-lg border-2 border-gray-200">
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    frameborder="0" 
+                    scrolling="no" 
+                    marginheight="0" 
+                    marginwidth="0" 
+                    src="https://maps.google.com/maps?q=Av.+Revoluci%C3%B3n+Sur+208,+Zit%C3%A1cuaro,+Michoac%C3%A1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white py-8 border-t-4 border-brand-red">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            
+            <div>
+                <h4 class="text-xl font-script text-brand-yellow mb-4">Lonchería El 39</h4>
+                <p class="mb-2 text-sm text-gray-300">Donde más... en el 39</p>
+                <a href="tel:+527152553904" class="inline-block bg-brand-red text-white px-4 py-2 rounded-full font-bold hover:bg-white hover:text-brand-red transition mt-2">
+                    <i class="fas fa-phone-alt mr-2"></i> Llamar Ahora
+                </a>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start justify-center">
+                <p class="mb-2"><i class="fas fa-map-marker-alt text-brand-red mr-2"></i> Av. Revolución Sur 208, H</p>
+                <p class="text-gray-400 text-sm">CP 61507, Zitácuaro, Mich.</p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end justify-center">
+                <p class="text-gray-300 mb-1">Ordena y pasa!</p>
+                <p class="text-brand-yellow font-bold text-lg mb-4">+52 715 255 3904</p>
+                <p class="text-xs text-gray-500">&copy; 2026 Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
